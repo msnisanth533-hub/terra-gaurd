@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraGuard India | District Monitor</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">◈ TERRAGUARD <span>INDIA</span></div>
+    <div id="health" class="status">Connecting...</div>
+</header>
+
+<main>
+
+    <section class="intro">
+        <div>
+            <p class="eyebrow">NATIONAL DISTRICT WEATHER MONITORING</p>
+
+            <h1>
+                Observe conditions.<br>
+                <em>Track every district.</em>
+            </h1>
+
+            <p>
+                District-level rainfall and weather monitoring using
+                live forecast API data, mapped administrative boundaries
+                and a persistent database.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div>
+                <b id="districtCount">—</b>
+                <span>District polygons</span>
+            </div>
+
+            <div>
+                <b id="snapshotCount">—</b>
+                <span>Saved observations</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="notice">
+        <b>Scientific limitation:</b>
+        Weather variables are model outputs sampled within each district.
+        They are not field measurements or validated landslide forecasts.
+        Do not use this dashboard for emergency decisions.
+    </div>
+
+    <section class="layout">
+
+        <div class="left">
+
+            <article class="panel">
+                <div class="panelhead">
+                    <div>
+                        <small>01 / INDIA DISTRICT MAP</small>
+                        <h2>National coverage</h2>
+                    </div>
+
+                    <button id="reloadMap" class="secondary">
+                        Reload map
+                    </button>
+                </div>
+
+                <div id="map"></div>
+
+                <p class="hint" id="mapHint">
+                    Loading district boundaries...
+                    Select a district polygon or search by name.
+                </p>
+            </article>
+
+            <article class="panel">
+                <small>02 / DISTRICT SEARCH</small>
+                <h2>Choose monitoring area</h2>
+
+                <input
+                    id="search"
+                    placeholder="Search district or state..."
+                >
+
+                <div id="results" class="results">
+                    Loading districts...
+                </div>
+            </article>
+
+        </div>
+
+        <aside class="right">
+
+            <article class="panel">
+
+                <small>03 / LIVE WEATHER RETRIEVAL</small>
+
+                <h2 id="districtTitle">
+                    No district selected
+                </h2>
+
+                <p id="districtState" class="muted">
+                    Select a district to retrieve actual API data.
+                </p>
+
+                <button id="monitor" disabled>
+                    Fetch live district data
+                </button>
+
+                <div id="loading" class="muted"></div>
+
+                <div class="metrics">
+
+                    <div>
+                        <span>Mean temperature</span>
+                        <b id="temp">—</b>
+                    </div>
+
+                    <div>
+                        <span>Mean humidity</span>
+                        <b id="humidity">—</b>
+                    </div>
+
+                    <div>
+                        <span>Current precipitation</span>
+                        <b id="precip">—</b>
+                    </div>
+
+                    <div>
+                        <span>Topsoil moisture</span>
+                        <b id="soil">—</b>
+                    </div>
+
+                </div>
+
+                <div class="rain">
+
+                    <div>
+                        <span>Previous 24h modelled rainfall</span>
+                        <b id="past">—</b>
+                    </div>
+
+                    <div>
+                        <span>Next 24h forecast rainfall</span>
+                        <b id="next24">—</b>
+                    </div>
+
+                    <div>
+                        <span>Next 72h forecast rainfall</span>
+                        <b id="next72">—</b>
+                    </div>
+
+                </div>
+
+                <p id="source" class="hint">
+                    No weather data retrieved.
+                </p>
+
+                <p id="warning" class="warning"></p>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="panelhead">
+                    <div>
+                        <small>04 / STORED OBSERVATIONS</small>
+                        <h2>District history</h2>
+                    </div>
+
+                    <button id="historyBtn" class="secondary" disabled>
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="history" class="history">
+                    Choose a district to view stored records.
+                </div>
+
+            </article>
+
+            <article class="panel">
+
+                <small>05 / DATASET SETUP</small>
+
+                <h2>District boundary status</h2>
+
+                <p class="muted">
+                    The app attempts to download the Survey of India /
+                    NWIC district GeoJSON automatically. If that fails,
+                    import the official GeoJSON or ZIP here.
+                </p>
+
+                <input
+                    type="file"
+                    id="boundaryFile"
+                    accept=".geojson,.json,.zip"
+                >
+
+                <button id="importBtn" class="secondary">
+                    Import district boundaries
+                </button>
+
+                <p id="importStatus" class="hint"></p>
+
+                <p class="hint">
+                    Official dataset:
+                    <a
+                        href="https://nwdp.nwic.gov.in/dataset/district-boundary"
+                        target="_blank"
+                        rel="noopener">
+                        NWIC District Boundary dataset
+                    </a>.
+                </p>
+
+            </article>
+
+        </aside>
+
+    </section>
+
+    <footer>
+        TerraGuard India · Flask + SQLite + Open-Meteo + Leaflet
+        · Research decision-support software
+    </footer>
+
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
