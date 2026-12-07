@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: terraguard-india
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_PATH
+        value: /var/data/terraguard.sqlite3
+    disk:
+      name: terraguard-data
+      mountPath: /var/data
+      sizeGB: 2
